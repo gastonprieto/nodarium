@@ -79,6 +79,7 @@ export function Landing() {
           <nav className="l-nav" aria-label="Secciones">
             <a href="#features">{c.nav.features}</a>
             <a href="#components">{c.nav.components}</a>
+            <a href="/guides/">{c.nav.guides}</a>
             <a href={REPO_URL}>{c.nav.github}</a>
           </nav>
           <div className="toolbar l-header-tools">
