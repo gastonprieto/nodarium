@@ -1,6 +1,12 @@
 # Nodarium
 
-[English version](README.md)
+[English version](README.md) · [Demo en vivo](https://nodarium.shichi.app) · [Abrir el playground](https://nodarium.shichi.app/play)
+
+[![Demo en vivo](https://img.shields.io/badge/demo-nodarium.shichi.app-6366f1)](https://nodarium.shichi.app)
+[![Gratis, sin registro](https://img.shields.io/badge/gratis-sin%20registro-22c55e)](https://nodarium.shichi.app)
+[![Código abierto](https://img.shields.io/badge/c%C3%B3digo%20abierto-github-181717?logo=github)](https://github.com/gastonprieto/nodarium)
+
+**Simulá cómo fluyen requests, mensajes y eventos por un sistema que dibujás en un canvas — gratis, sin registro, corre entero en el navegador.** Armá un load balancer, una cache-aside, un pub/sub o una saga, apretá un switch (matá un nodo, saturá una cola, bajá el hit rate de la cache) y mirá en los paquetes animados qué se rompe y por qué.
 
 Nodarium (antes Architecture Playground) es un playground para armar arquitecturas en un canvas (clientes, servicios, bases de datos, load balancers, proxies reversos, caches, colas, workers, DLQs, brokers y suscriptores) y ver cómo fluyen los requests, mensajes y eventos entre los componentes. Se puede cambiar la configuración de cada componente (capacidad, tiempo de proceso, caídas, etc.) para ver cómo se comporta el sistema bajo carga.
 
