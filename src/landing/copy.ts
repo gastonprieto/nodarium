@@ -4,7 +4,7 @@ import type { Lang } from '../i18n'
 export const COPY = {
   es: {
     title: 'Nodarium · Simulá tu arquitectura',
-    nav: { features: 'Funciones', components: 'Componentes', github: 'GitHub' },
+    nav: { features: 'Funciones', components: 'Componentes', guides: 'Guías', github: 'GitHub' },
     open: 'Abrir el playground',
     pill: 'Gratis · sin registro · código abierto',
     h1a: 'Simulá tu arquitectura',
@@ -51,7 +51,7 @@ export const COPY = {
   },
   en: {
     title: 'Nodarium · Simulate your architecture',
-    nav: { features: 'Features', components: 'Components', github: 'GitHub' },
+    nav: { features: 'Features', components: 'Components', guides: 'Guides', github: 'GitHub' },
     open: 'Open the playground',
     pill: 'Free · no sign-up · open source',
     h1a: 'Simulate your architecture',

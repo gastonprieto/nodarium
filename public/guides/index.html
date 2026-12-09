@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guías · Nodarium</title>
+    <meta name="description" content="Guías paso a paso para simular patrones de arquitectura reales (backpressure, cache-aside, pub/sub) con Nodarium, el playground gratuito en el navegador." />
+    <link rel="canonical" href="https://nodarium.shichi.app/guides/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nodarium" />
+    <meta property="og:url" content="https://nodarium.shichi.app/guides/" />
+    <meta property="og:title" content="Guías · Nodarium" />
+    <meta property="og:description" content="Guías paso a paso para simular patrones de arquitectura reales con Nodarium." />
+    <meta property="og:image" content="https://nodarium.shichi.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; background: #0a0f1f; color: #e2e8f0; line-height: 1.6; }
+      a { color: #7dd3fc; }
+      h1 { font-size: 2rem; }
+      .card { border: 1px solid #1f2a44; border-radius: 12px; padding: 20px; margin: 16px 0; }
+      .card h2 { margin-top: 0; font-size: 1.25rem; }
+      .back { display: inline-block; margin-bottom: 24px; }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="/">← Volver al inicio</a>
+    <h1>Guías de Nodarium</h1>
+    <p>
+      Cada guía arma un escenario concreto en el playground, con el grafo en formato texto
+      (<a href="https://github.com/gastonprieto/nodarium/blob/main/docs/graph-dsl-spec.md">DSL de arquitectura</a>)
+      listo para pegar con el botón <strong>Text</strong> de la toolbar. Son recortes de los
+      <a href="https://github.com/gastonprieto/nodarium#readme">12 escenarios</a> que trae el playground,
+      explicados paso a paso.
+    </p>
+
+    <div class="card">
+      <h2><a href="/guides/backpressure-y-saturacion.html">Backpressure y saturación: 503 vs. encolar con 202</a></h2>
+      <p>Por qué un servicio síncrono se cae con 503 bajo carga, y cómo una cola con workers absorbe el mismo tráfico respondiendo 202.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/guides/cache-aside-y-lru.html">Cache-aside: MISS, HIT y evicciones LRU</a></h2>
+      <p>Cómo simular una cache delante de una base de datos, ver los MISS ir a buscar el dato y las evicciones LRU cuando la cache se queda sin lugar.</p>
+    </div>
+
+    <p>
+      Más escenarios (escalado, sesiones, integración de servicios con pub/sub y saga, edge)
+      están disponibles directamente desde el selector <strong>🧭</strong> del
+      <a href="/play">playground</a>.
+    </p>
+  </body>
+</html>

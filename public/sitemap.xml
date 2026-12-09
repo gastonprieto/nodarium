@@ -6,4 +6,13 @@
   <url>
     <loc>https://nodarium.shichi.app/play</loc>
   </url>
+  <url>
+    <loc>https://nodarium.shichi.app/guides/</loc>
+  </url>
+  <url>
+    <loc>https://nodarium.shichi.app/guides/backpressure-y-saturacion.html</loc>
+  </url>
+  <url>
+    <loc>https://nodarium.shichi.app/guides/cache-aside-y-lru.html</loc>
+  </url>
 </urlset>

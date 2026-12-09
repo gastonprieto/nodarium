@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cache-aside: MISS, HIT y evicciones LRU · Guías Nodarium</title>
+    <meta name="description" content="Simulá el patrón cache-aside: MISS que van a la base de datos, HIT servidos desde la cache, y las evicciones LRU cuando la cache se queda sin lugar, con Nodarium." />
+    <link rel="canonical" href="https://nodarium.shichi.app/guides/cache-aside-y-lru.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nodarium" />
+    <meta property="og:url" content="https://nodarium.shichi.app/guides/cache-aside-y-lru.html" />
+    <meta property="og:title" content="Cache-aside: MISS, HIT y evicciones LRU · Guías Nodarium" />
+    <meta property="og:description" content="Simulá el patrón cache-aside: MISS a la base, HIT desde la cache, y evicciones LRU cuando la cache se llena." />
+    <meta property="og:image" content="https://nodarium.shichi.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; background: #0a0f1f; color: #e2e8f0; line-height: 1.7; }
+      a { color: #7dd3fc; }
+      pre { background: #111a33; border: 1px solid #1f2a44; border-radius: 8px; padding: 16px; overflow-x: auto; }
+      code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+      .back { display: inline-block; margin-bottom: 24px; }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="/guides/">← Guías</a>
+    <h1>Cache-aside: MISS, HIT y evicciones LRU</h1>
+
+    <p>
+      <strong>Cache-aside</strong> es el patrón de cache más común: el servicio primero le
+      pregunta a la cache por un dato; si está (<strong>HIT</strong>), lo devuelve de ahí; si no
+      está (<strong>MISS</strong>), va a la base de datos, trae el dato y lo guarda en la cache
+      para la próxima. Cuando la cache se queda sin lugar, descarta el elemento usado menos
+      recientemente (<strong>LRU</strong>, Least Recently Used) para hacer espacio.
+    </p>
+
+    <h2>El escenario</h2>
+    <p>
+      Con un catálogo de 10 productos distintos y una cache con lugar para solo 5, cada producto
+      nuevo que entra fuerza una evicción LRU si la cache ya está llena. El tráfico real suele
+      repetir algunos productos más que otros, así que conviene simular un <code>mix</code> con
+      pesos distintos por path para que no todos los productos se pidan por igual.
+    </p>
+    <pre><code>client Web
+  rate: 6
+  mix: /productos/1 x5, /productos/2 x3, /productos/3, /productos/4, /productos/5,
+       /productos/6, /productos/7, /productos/8, /productos/9, /productos/10
+
+service Catalogo
+  capacity: 8
+
+cache Cache
+  cacheablePaths: /productos/1, /productos/2, /productos/3, /productos/4, /productos/5,
+                  /productos/6, /productos/7, /productos/8, /productos/9, /productos/10
+  capacity: 5
+
+database DB
+
+Web --> Catalogo --> Cache --> DB</code></pre>
+    <p>
+      Los productos 1 y 2 tienen más peso en el <code>mix</code>, así que deberían quedarse en
+      cache (HIT constante) mientras los menos pedidos entran y salen, generando las evicciones
+      LRU que se ven como el tráfico extra hacia <code>DB</code>.
+    </p>
+
+    <h2>Cómo probarlo</h2>
+    <ol>
+      <li>
+        Abrí el <a href="/play">playground</a>, apretá <strong>Text</strong> en la toolbar y
+        pegá el bloque de arriba (Ctrl+Enter para aplicar).
+      </li>
+      <li>
+        Dale Play y mirá el tráfico entre <code>Cache</code> y <code>DB</code>: cada vez que baja
+        ahí es un MISS (o una evicción forzando un re-fetch).
+      </li>
+      <li>
+        Subí la <code>capacity</code> de la cache a 10 (todo entra, sin evicciones) y compará
+        cuánto tráfico le llega a <code>DB</code> contra la versión con <code>capacity: 5</code>.
+      </li>
+    </ol>
+
+    <p>
+      Este es un recorte del escenario <strong>Cache</strong> que trae Nodarium por defecto
+      (selector <strong>🧭</strong> en el playground, 10 productos / lugar para 5). La spec
+      completa de los campos de configuración (<code>cacheablePaths</code>, <code>mix</code>,
+      <code>capacity</code>) está en
+      <a href="https://github.com/gastonprieto/nodarium/blob/main/docs/graph-dsl-spec.md">docs/graph-dsl-spec.md</a>.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backpressure y saturación (503 vs 202) · Guías Nodarium</title>
+    <meta name="description" content="Simulá por qué un servicio síncrono se satura con 503 bajo carga, y cómo una cola con workers absorbe el mismo tráfico respondiendo 202, con Nodarium." />
+    <link rel="canonical" href="https://nodarium.shichi.app/guides/backpressure-y-saturacion.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nodarium" />
+    <meta property="og:url" content="https://nodarium.shichi.app/guides/backpressure-y-saturacion.html" />
+    <meta property="og:title" content="Backpressure y saturación (503 vs 202) · Guías Nodarium" />
+    <meta property="og:description" content="Simulá por qué un servicio síncrono se satura con 503 bajo carga, y cómo una cola con workers absorbe el mismo tráfico respondiendo 202." />
+    <meta property="og:image" content="https://nodarium.shichi.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; background: #0a0f1f; color: #e2e8f0; line-height: 1.7; }
+      a { color: #7dd3fc; }
+      pre { background: #111a33; border: 1px solid #1f2a44; border-radius: 8px; padding: 16px; overflow-x: auto; }
+      code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+      .back { display: inline-block; margin-bottom: 24px; }
+    </style>
+  </head>
+  <body>
+    <a class="back" href="/guides/">← Guías</a>
+    <h1>Backpressure y saturación: 503 vs. encolar con 202</h1>
+
+    <p>
+      Un problema clásico: un servicio que llama a otro servicio de forma síncrona no tiene dónde
+      poner el trabajo de más cuando se satura — devuelve <code>503</code> y el cliente lo ve
+      como una caída. La alternativa es desacoplar con una cola: el servicio encola el trabajo,
+      responde <code>202 Accepted</code> de inmediato, y un pool de workers lo procesa a su
+      propio ritmo. Este patrón se puede armar y comparar en Nodarium con el mismo tráfico de
+      entrada en los dos casos.
+    </p>
+
+    <h2>Escenario 1: servicio síncrono que se satura</h2>
+    <p>
+      Un <code>client</code> con <code>rate</code> alto apunta directo a un <code>service</code>
+      con poca <code>capacity</code> y sin <code>queueMax</code> (o uno chico): cuando el servicio
+      ya tiene <code>capacity</code> requests en vuelo, lo que llega de más se rechaza con 503 en
+      vez de encolarse.
+    </p>
+    <pre><code>client Web
+  rate: 10
+
+service Api
+  capacity: 3
+  processingTime: 400ms
+
+Web --> Api</code></pre>
+    <p>
+      Con <code>rate: 10</code> y <code>capacity: 3</code>, la mayoría de los requests que llegan
+      mientras el servicio está al tope se ven en rojo (503) en el canvas.
+    </p>
+
+    <h2>Escenario 2: la misma carga, con una cola y workers</h2>
+    <p>
+      Reemplazando la llamada directa por una <code>queue</code> con <code>worker</code>s
+      consumiéndola, el servicio que recibe el request ya no espera el procesamiento: encola el
+      trabajo y responde 202. Los workers procesan a su capacidad, y la cola absorbe los picos
+      (hasta su <code>queueMax</code>).
+    </p>
+    <pre><code>client Web
+  rate: 10
+
+service Api
+  capacity: 3
+
+queue Jobs
+  queueMax: 50
+
+worker W1, W2
+  capacity: 2
+  processingTime: 400ms
+
+Web --> Api --> Jobs --> W1, W2</code></pre>
+    <p>
+      Con la misma <code>rate: 10</code> de entrada, acá no deberían verse 503 (salvo que la cola
+      también se llene) — el costo se traslada a latencia: el trabajo espera en <code>Jobs</code>
+      hasta que un worker lo toma.
+    </p>
+
+    <h2>Cómo probarlo</h2>
+    <ol>
+      <li>
+        Abrí el <a href="/play">playground</a>, apretá el botón <strong>Text</strong> de la
+        toolbar y pegá uno de los dos bloques de arriba (Ctrl+Enter para aplicar).
+      </li>
+      <li>Dale Play y mirá los paquetes: círculos verdes son 2xx, rojos son errores.</li>
+      <li>
+        Subí el <code>rate</code> del cliente o bajá la <code>capacity</code> del servicio para
+        forzar la saturación en el Escenario 1, y compará qué pasa con el Escenario 2 bajo la
+        misma carga.
+      </li>
+    </ol>
+
+    <p>
+      Este es un recorte del escenario <strong>Asincronía</strong> que trae Nodarium por
+      defecto (selector <strong>🧭</strong> en el playground) — la spec completa de la sintaxis
+      del DSL está en
+      <a href="https://github.com/gastonprieto/nodarium/blob/main/docs/graph-dsl-spec.md">docs/graph-dsl-spec.md</a>.
+    </p>
+  </body>
+</html>
