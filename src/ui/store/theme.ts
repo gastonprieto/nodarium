@@ -16,9 +16,11 @@ function initialTheme(): Theme {
   return globalThis.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
-/** theme.css themes the playground through `<html data-theme>`. */
+/** theme.css themes the playground through `<html data-theme>`; keep <meta name="color-scheme"> synced too. */
 function apply(theme: Theme) {
-  if (typeof document !== 'undefined') document.documentElement.dataset.theme = theme
+  if (typeof document === 'undefined') return
+  document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
 }
 
 type ThemeState = { theme: Theme; toggle: () => void }
