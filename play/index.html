@@ -24,7 +24,21 @@
     <link rel="canonical" href="https://nodarium.shichi.app/play" />
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Static fallback content for crawlers/fetchers without JS; React replaces this
+      once the app mounts (see index.html at the site root for the same pattern).
+    -->
+    <div id="root">
+      <main>
+        <h1>Nodarium Playground</h1>
+        <p>
+          Canvas para diseñar una arquitectura y simular cómo circulan requests, mensajes y
+          eventos entre servicios, colas y bases de datos. Gratis, sin registro.
+        </p>
+        <p><a href="/">Volver al inicio</a></p>
+      </main>
+      <noscript>Esta app necesita JavaScript para funcionar. Volvé al <a href="/">inicio</a>.</noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

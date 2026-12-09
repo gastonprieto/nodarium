@@ -35,7 +35,24 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Static fallback content: crawlers and fetchers that don't execute JavaScript
+      (and the first paint before React mounts) see real text and a real link here
+      instead of an empty shell. React's createRoot().render() replaces this markup
+      once the app mounts, so it never conflicts with the interactive UI.
+    -->
+    <div id="root">
+      <main>
+        <h1>Simulá tu arquitectura <span>antes de construirla</span>.</h1>
+        <p>
+          Nodarium es un playground en el navegador: armás un sistema en un canvas y mirás cómo
+          circulan requests, mensajes y eventos. Cambiá la capacidad, el tiempo de proceso o apagá
+          un servicio, y mirá cómo reacciona el resto. Gratis, sin registro, código abierto.
+        </p>
+        <p><a href="/play">Abrir el playground</a></p>
+      </main>
+      <noscript>Esta app necesita JavaScript para funcionar. Abrí <a href="/play">el playground</a>.</noscript>
+    </div>
     <script type="module" src="/src/landing/main.tsx"></script>
   </body>
 </html>
