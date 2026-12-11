@@ -18,6 +18,9 @@
 /* Headings wrap at spaces only: the kit hyphenates long words, and "arquitectura" broke with a dash on phones. */
 :is(h1, h2, h3, h4) { hyphens: manual; -webkit-hyphens: manual; }
 .logo-mark { width: 30px; height: 20px; flex: none; }
+/* the hero frame's ground: pale lime in place of the dealt sand, so the grain gradient (which takes its colours
+   from the --ground-* variables) stays in the accent's family; all five are set, or sand's bronze shows through */
+.hero__window { --ground-bg: #dcebc6; --ground-surface: #e8f3d8; --ground-ink: #1d2a14; --ground-muted: #4c5a40; --ground-accent: #9ccc5f; }
 /* the hero window's pause button: a ring you can see on the picture */
 .hero__window .loop-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* The hero's line under the h1 is read as body copy: the ink, 7:1 (the palette's grey reads 6.6:1 here). */
