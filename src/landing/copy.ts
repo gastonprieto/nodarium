@@ -11,8 +11,8 @@ export const COPY = {
     open: 'Probá el simulador',
     hero: {
       pill: ['Gratis y sin registro', 'Código abierto'],
-      h1: 'Simulá tu arquitectura de software',
-      lead: 'Armá un sistema con 11 componentes, dale Play y mirá cómo viajan los requests, los mensajes y los eventos.',
+      h1: 'Entendé arquitecturas de software viéndolas funcionar',
+      lead: 'Armá un sistema con 11 componentes, dale Play y mirá dónde se encola, se satura o falla cada request.',
       second: 'Ver la demo',
       alt: 'El simulador con el escenario Load Balancer: dos clientes, un balanceador, tres servidores y una base de datos, con requests en los cables',
     },
@@ -89,8 +89,8 @@ export const COPY = {
       ],
     },
     close: {
-      h2: 'Tu próxima arquitectura, probada en cinco minutos',
-      lead: 'Abrí un escenario o empezá con el canvas vacío.',
+      h2: 'Empezá por un escenario guiado',
+      lead: '12 escenarios explican paso a paso el balanceo, las sesiones, las colas y la cache. O arrancá con el canvas vacío.',
     },
     footer: {
       lede: 'Un simulador de arquitecturas de software que corre en el navegador.',
@@ -109,8 +109,8 @@ export const COPY = {
     open: 'Try the simulator',
     hero: {
       pill: ['Free, no sign-up', 'Open source'],
-      h1: 'Simulate your software architecture',
-      lead: 'Build a system from 11 components, press Play and watch requests, messages and events travel through it.',
+      h1: 'Understand software architectures by watching them run',
+      lead: 'Build a system from 11 components, press Play and see where each request queues, saturates or fails.',
       second: 'See the demo',
       alt: 'The simulator running the Load Balancer scenario: two clients, a balancer, three servers and a database, with requests on the wires',
     },
@@ -187,8 +187,8 @@ export const COPY = {
       ],
     },
     close: {
-      h2: 'Your next architecture, tested in five minutes',
-      lead: 'Open a scenario or start from an empty canvas.',
+      h2: 'Start with a guided scenario',
+      lead: '12 scenarios explain load balancing, sessions, queues and caching step by step. Or start from an empty canvas.',
     },
     footer: {
       lede: 'A software architecture simulator that runs in your browser.',
