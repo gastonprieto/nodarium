@@ -2,6 +2,7 @@ import { ReactFlowProvider } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
+import type { FitViewOptions } from '@xyflow/react'
 import { useLang, useT } from '../i18n'
 import { encodeHash } from '../persistence/hash'
 import { getPresets, TOPICS } from '../presets'
@@ -24,6 +25,13 @@ import { PLAY_PATH } from './legacyLink'
 import { Logo } from '../ui/Logo'
 
 export const DEMO_PRESET = 'load-balancer'
+
+/**
+ * On a phone a whole preset fits only at a zoom where nothing can be read. The demo stops at this zoom
+ * instead (centred on the graph) and the visitor drags to see the rest.
+ */
+const MOBILE_MIN_ZOOM = 0.6
+const MOBILE_FIT: FitViewOptions = { padding: 0.15, minZoom: MOBILE_MIN_ZOOM }
 
 /** The demo's graph is loaded before the simulation is created, so it starts with the preset. */
 function loadInitialPreset() {
@@ -50,8 +58,8 @@ export function Demo() {
 
 function DemoInner() {
   const api = useSimulation()
-  const load = useLoadGraph(api)
   const mobile = useIsMobile()
+  const load = useLoadGraph(api, mobile ? MOBILE_FIT : undefined)
   const reduced = useReducedMotion()
   const t = useT()
   const lang = useLang((s) => s.lang)
@@ -91,19 +99,22 @@ function DemoInner() {
             Nodarium
           </span>
           <div className="toolbar-group">
-            <select className="toolbar-select" value={presetId} onChange={onPreset} aria-label={c.preset}>
-              {TOPICS.map((topic) => (
-                <optgroup key={topic.id} label={t(`topics.${topic.id}.name`)}>
-                  {presets
-                    .filter((p) => p.topic === topic.id)
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
+            <label className="demo-field">
+              <span>{c.preset}</span>
+              <select className="toolbar-select" value={presetId} onChange={onPreset}>
+                {TOPICS.map((topic) => (
+                  <optgroup key={topic.id} label={t(`topics.${topic.id}.name`)}>
+                    {presets
+                      .filter((p) => p.topic === topic.id)
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="toolbar-sep" aria-hidden="true" />
           <div className="toolbar-group">
@@ -113,18 +124,16 @@ function DemoInner() {
             <button type="button" onClick={reset}>
               {t('toolbar.reset')}
             </button>
-            <select
-              className="toolbar-select speed"
-              value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
-              aria-label={c.speed}
-            >
-              {SPEEDS.map((s) => (
-                <option key={s} value={s}>
-                  {s}×
-                </option>
-              ))}
-            </select>
+            <label className="demo-field">
+              <span>{c.speed}</span>
+              <select className="toolbar-select speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+                {SPEEDS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}×
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="toolbar-group toolbar-end">
             <button type="button" onClick={openInPlayground} title={c.openHereTitle}>
@@ -133,7 +142,7 @@ function DemoInner() {
           </div>
         </header>
         <main className="canvas">
-          <Canvas readOnly={mobile} />
+          <Canvas readOnly={mobile} fitMinZoom={mobile ? MOBILE_MIN_ZOOM : undefined} />
         </main>
         {!mobile && (
           <aside className="inspector" aria-label={t('inspector.label')}>
@@ -142,11 +151,13 @@ function DemoInner() {
               empty={
                 preset && (
                   <div className="demo-explain">
-                    <h2>{preset.name}</h2>
+                    <h3>{preset.name}</h3>
                     <p>{preset.description}</p>
                     <ol className="scenario-steps">
                       {preset.steps.map((s, i) => (
-                        <li key={i}>{rich(s)}</li>
+                        <li key={i}>
+                          <span>{rich(s)}</span>
+                        </li>
                       ))}
                     </ol>
                   </div>

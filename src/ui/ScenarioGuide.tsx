@@ -66,13 +66,17 @@ export function ScenarioGuide({ api }: { api: SimApi }) {
         {active === 'how' ? (
           <ol className="scenario-steps">
             {preset.steps.map((s, i) => (
-              <li key={i}>{rich(s)}</li>
+              <li key={i}>
+                <span>{rich(s)}</span>
+              </li>
             ))}
           </ol>
         ) : (
           <ul className="scenario-try">
             {preset.tryThis.map((s, i) => (
-              <li key={i}>{rich(s)}</li>
+              <li key={i}>
+                <span>{rich(s)}</span>
+              </li>
             ))}
           </ul>
         )}
