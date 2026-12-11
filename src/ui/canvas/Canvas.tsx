@@ -74,22 +74,28 @@ function applySelect(kind: 'node' | 'edge', changes: { type: string; id?: string
  * `guide`: the scenario guide floats over the canvas, so fitting the view leaves room for it.
  * `floating`: the playground layout, with islands over a full-bleed canvas (fitting leaves room for them).
  * `colorMode`: React Flow's own controls and defaults follow the page theme.
+ * `fitMinZoom`: fitting never zooms out past it (the landing's phone demo stays legible and pans instead).
  */
 export function Canvas({
   readOnly = false,
   guide = false,
   floating = false,
   colorMode = 'dark',
+  fitMinZoom,
 }: {
   readOnly?: boolean
   guide?: boolean
   floating?: boolean
   colorMode?: 'dark' | 'light'
+  fitMinZoom?: number
 }) {
   const graph = useEditor((s) => s.graph)
   const selection = useEditor((s) => s.selection)
   const { screenToFlowPosition, fitView } = useReactFlow()
-  const fitOptions = useMemo(() => fitViewOptions(guide, readOnly, floating), [guide, readOnly, floating])
+  const fitOptions = useMemo(() => {
+    const base = fitViewOptions(guide, readOnly, floating)
+    return fitMinZoom === undefined ? base : { ...base, minZoom: fitMinZoom }
+  }, [guide, readOnly, floating, fitMinZoom])
   const t = useT()
   const ariaLabelConfig = useMemo<Partial<AriaLabelConfig>>(
     () => ({

@@ -12,6 +12,7 @@ import { PLAY_PATH } from './legacyLink'
 import { Logo } from '../ui/Logo'
 import './landing.css'
 import { Icon } from '../ui/Icon'
+import { useIsMobile } from '../ui/useIsMobile'
 
 const REPO_URL = 'https://github.com/gastonprieto/nodarium'
 
@@ -50,6 +51,7 @@ export function Landing() {
   const lang = useLang((s) => s.lang)
   const c = COPY[lang]
   const f = c.features
+  const mobile = useIsMobile()
 
   // The i18n store sets the playground's title on every language change; the landing keeps its own.
   useEffect(() => {
@@ -112,7 +114,7 @@ export function Landing() {
           </div>
           <div className="l-wrap l-demo-wrap">
             <Demo />
-            <p className="l-demo-note">{c.demo.note}</p>
+            <p className="l-demo-note">{mobile ? c.demo.noteMobile : c.demo.note}</p>
           </div>
         </section>
 

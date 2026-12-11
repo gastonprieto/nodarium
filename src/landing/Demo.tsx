@@ -2,6 +2,7 @@ import { ReactFlowProvider } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
+import type { FitViewOptions } from '@xyflow/react'
 import { useLang, useT } from '../i18n'
 import { encodeHash } from '../persistence/hash'
 import { getPresets, TOPICS } from '../presets'
@@ -24,6 +25,13 @@ import { PLAY_PATH } from './legacyLink'
 import { Logo } from '../ui/Logo'
 
 export const DEMO_PRESET = 'load-balancer'
+
+/**
+ * On a phone a whole preset fits only at a zoom where nothing can be read. The demo stops at this zoom
+ * instead (centred on the graph) and the visitor drags to see the rest.
+ */
+const MOBILE_MIN_ZOOM = 0.6
+const MOBILE_FIT: FitViewOptions = { padding: 0.15, minZoom: MOBILE_MIN_ZOOM }
 
 /** The demo's graph is loaded before the simulation is created, so it starts with the preset. */
 function loadInitialPreset() {
@@ -50,8 +58,8 @@ export function Demo() {
 
 function DemoInner() {
   const api = useSimulation()
-  const load = useLoadGraph(api)
   const mobile = useIsMobile()
+  const load = useLoadGraph(api, mobile ? MOBILE_FIT : undefined)
   const reduced = useReducedMotion()
   const t = useT()
   const lang = useLang((s) => s.lang)
@@ -134,7 +142,7 @@ function DemoInner() {
           </div>
         </header>
         <main className="canvas">
-          <Canvas readOnly={mobile} />
+          <Canvas readOnly={mobile} fitMinZoom={mobile ? MOBILE_MIN_ZOOM : undefined} />
         </main>
         {!mobile && (
           <aside className="inspector" aria-label={t('inspector.label')}>

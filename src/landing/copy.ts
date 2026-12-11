@@ -18,6 +18,7 @@ export const COPY = {
       openHereTitle: 'Abre este mismo grafo en el playground',
       speed: 'Velocidad',
       note: 'Es el playground real con un preset cargado. Hacé click en un nodo y cambiá sus valores en el inspector.',
+      noteMobile: 'Es el playground real con un escenario cargado. Arrastrá el canvas para recorrerlo; en una pantalla más grande también podés editarlo.',
     },
     features: {
       eyebrow: 'Funciones',
@@ -65,6 +66,7 @@ export const COPY = {
       openHereTitle: 'Opens this same graph in the playground',
       speed: 'Speed',
       note: 'This is the real playground with a preset loaded. Click a node and change its values in the inspector.',
+      noteMobile: 'This is the real playground with a scenario loaded. Drag the canvas to look around; on a larger screen you can edit it too.',
     },
     features: {
       eyebrow: 'Features',
