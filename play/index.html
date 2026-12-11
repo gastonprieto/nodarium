@@ -2,11 +2,14 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
     <!-- Theme before the first paint (store/theme.ts keeps it in sync afterwards). -->
     <script>
       try {
         var t = localStorage.getItem('nodarium:theme')
-        document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        var resolved = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = resolved
+        document.querySelector('meta[name="color-scheme"]').content = resolved
       } catch (e) {
         document.documentElement.dataset.theme = 'dark'
       }
@@ -19,9 +22,35 @@
     <title>Nodarium · Playground</title>
     <meta name="description" content="Canvas para diseñar una arquitectura y simular cómo circulan requests, mensajes y eventos entre servicios, colas y bases de datos." />
     <link rel="canonical" href="https://nodarium.shichi.app/play" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nodarium" />
+    <meta property="og:url" content="https://nodarium.shichi.app/play" />
+    <meta property="og:title" content="Nodarium · Playground" />
+    <meta property="og:description" content="Canvas para diseñar una arquitectura y simular cómo circulan requests, mensajes y eventos entre servicios, colas y bases de datos." />
+    <meta property="og:image" content="https://nodarium.shichi.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nodarium · Playground" />
+    <meta name="twitter:description" content="Canvas para diseñar una arquitectura y simular cómo circulan requests, mensajes y eventos entre servicios, colas y bases de datos." />
+    <meta name="twitter:image" content="https://nodarium.shichi.app/og.png" />
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Static fallback content for crawlers/fetchers without JS; React replaces this
+      once the app mounts (see index.html at the site root for the same pattern).
+    -->
+    <div id="root">
+      <main>
+        <h1>Nodarium Playground</h1>
+        <p>
+          Canvas para diseñar una arquitectura y simular cómo circulan requests, mensajes y
+          eventos entre servicios, colas y bases de datos. Gratis, sin registro.
+        </p>
+        <p><a href="/">Volver al inicio</a></p>
+      </main>
+      <noscript>Esta app necesita JavaScript para funcionar. Volvé al <a href="/">inicio</a>.</noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

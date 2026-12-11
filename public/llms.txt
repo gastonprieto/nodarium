@@ -1,0 +1,26 @@
+# Nodarium
+
+> Nodarium is a free, no-signup, open-source browser playground to design a
+> system on a canvas (clients, services, databases, load balancers, reverse
+> proxies, caches, queues, workers, DLQs, brokers and subscribers) and watch
+> requests, messages and events flow between them in real time. Tweak each
+> component's capacity, processing time or outages to see how the system
+> behaves under load. The UI is bilingual (Spanish/English, auto-detected).
+
+## Pages
+
+- [Home](https://nodarium.shichi.app/): product pitch, live inline demo, and
+  a feature overview (scaling, state/sessions, asynchrony, service
+  integration, edge, cache).
+- [Playground](https://nodarium.shichi.app/play): the actual interactive
+  tool — build a graph, run 12 built-in scenarios across 6 topics, or write
+  the architecture as text with a PlantUML-like DSL.
+- [GitHub repository](https://github.com/gastonprieto/nodarium): source
+  code, README (English and Spanish), and the behavior DSL / graph-as-text
+  format spec.
+
+## Notes
+
+- Free forever, no account required, runs entirely client-side in the
+  browser — nothing is sent to a server.
+- Open source; see the GitHub repository for license terms.

@@ -8,13 +8,41 @@
     <title>Nodarium: simulador de arquitecturas de software en el navegador</title>
     <meta name="description" content="Entendé arquitecturas de software viéndolas funcionar: armá un sistema con clientes, servicios, colas y bases de datos y dale Play. Gratis y sin registro." />
     <link rel="canonical" href="https://nodarium.shichi.app/" />
+    <link rel="alternate" hreflang="es" href="https://nodarium.shichi.app/?lang=es" />
+    <link rel="alternate" hreflang="en" href="https://nodarium.shichi.app/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://nodarium.shichi.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nodarium" />
     <meta property="og:url" content="https://nodarium.shichi.app/" />
     <meta property="og:title" content="Nodarium: simulador de arquitecturas de software en el navegador" />
     <meta property="og:description" content="Entendé arquitecturas de software viéndolas funcionar: armá un sistema, dale Play y mirá dónde se encola, se satura o falla cada request." />
     <meta property="og:image" content="https://nodarium.shichi.app/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nodarium: simulador de arquitecturas de software en el navegador" />
+    <meta name="twitter:description" content="Entendé arquitecturas de software viéndolas funcionar: armá un sistema, dale Play y mirá dónde se encola, se satura o falla cada request." />
+    <meta name="twitter:image" content="https://nodarium.shichi.app/share.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Nodarium",
+        "url": "https://nodarium.shichi.app/",
+        "description": "Entendé arquitecturas de software viéndolas funcionar: armá un sistema con clientes, servicios, colas y bases de datos y dale Play. Gratis y sin registro.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0f0f0f" />
     <meta name="site-kind" content="software" />
@@ -61,6 +89,17 @@
          moments: pinned-chapters (#pasos, the three steps of a build), counter-rolls (the figures closing #escenarios)
          React renders header.nav, main and footer.closing straight into <body> (a portal from a detached root,
          src/landing/main.tsx), so the page is the kit's shell; the kit's scripts start after the first render. -->
+    <!-- Static fallback: crawlers and fetchers that run no JavaScript (and the first paint) read real text and a
+         real link. src/landing/main.tsx removes it before the landing renders into <body>. -->
+    <div id="static-fallback">
+      <h1>Entendé arquitecturas de software viéndolas funcionar</h1>
+      <p>
+        Nodarium es un simulador de arquitecturas de software en el navegador: armás un sistema con 11 componentes,
+        le das Play y mirás dónde se encola, se satura o falla cada request. Gratis, sin registro, código abierto.
+      </p>
+      <p><a href="/play">Probá el simulador</a></p>
+      <noscript>Esta página necesita JavaScript. Abrí <a href="/play">el simulador</a>.</noscript>
+    </div>
     <script type="module" src="/src/landing/main.tsx"></script>
   </body>
 </html>
