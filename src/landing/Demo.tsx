@@ -155,7 +155,9 @@ function DemoInner() {
                     <p>{preset.description}</p>
                     <ol className="scenario-steps">
                       {preset.steps.map((s, i) => (
-                        <li key={i}>{rich(s)}</li>
+                        <li key={i}>
+                          <span>{rich(s)}</span>
+                        </li>
                       ))}
                     </ol>
                   </div>
