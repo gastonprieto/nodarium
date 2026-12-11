@@ -184,6 +184,12 @@
   .demo { grid-template-columns: minmax(0, 1fr) 250px; }
 }
 @media (max-width: 760px) {
+  /* Phones: every control outside running text is a 44px tap target, with room between neighbours. */
+  .l-logo, .l-footer-row a { display: inline-flex; align-items: center; min-height: 44px; }
+  .landing .l-header-tools .lang-toggle button { min-width: 44px; min-height: 44px; }
+  .demo.mobile .toolbar-group { gap: 8px; }
+  .demo.mobile .toolbar button, .demo.mobile .toolbar-select, .demo.mobile .mode-toggle button { min-height: 44px; }
+  .demo.mobile .react-flow__controls-button { width: 44px; height: 44px; }
   .l-nav { display: none; }
   .l-header-tools { margin-left: auto; }
   .l-header-row > .l-btn { display: none; }
