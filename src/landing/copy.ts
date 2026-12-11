@@ -13,7 +13,7 @@ export const COPY = {
     seeMore: 'Ver qué trae',
     demo: {
       label: 'Demo del playground',
-      preset: 'Preset',
+      preset: 'Escenario',
       openHere: 'Seguir en el playground ↗',
       openHereTitle: 'Abre este mismo grafo en el playground',
       speed: 'Velocidad',
@@ -60,7 +60,7 @@ export const COPY = {
     seeMore: 'See what it does',
     demo: {
       label: 'Playground demo',
-      preset: 'Preset',
+      preset: 'Scenario',
       openHere: 'Continue in the playground ↗',
       openHereTitle: 'Opens this same graph in the playground',
       speed: 'Speed',

@@ -113,6 +113,9 @@
 .demo.mobile .toolbar-sep { display: none; }
 /* The playground runs at 14px (theme.css body); the landing body is larger. */
 .demo { font: 14px/1.4 var(--sans); }
+/* The demo's selects carry a visible label, not only an aria-label. */
+.demo-field { display: inline-flex; align-items: center; gap: 8px; }
+.demo-field > span { font: 500 12px var(--sans); color: var(--dim); }
 .demo-explain { display: grid; gap: 10px; font-size: 13px; }
 .demo-explain h2 { font-size: 15px; letter-spacing: -0.01em; }
 .demo-explain > p { color: var(--muted); }

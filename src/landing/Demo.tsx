@@ -91,19 +91,22 @@ function DemoInner() {
             Nodarium
           </span>
           <div className="toolbar-group">
-            <select className="toolbar-select" value={presetId} onChange={onPreset} aria-label={c.preset}>
-              {TOPICS.map((topic) => (
-                <optgroup key={topic.id} label={t(`topics.${topic.id}.name`)}>
-                  {presets
-                    .filter((p) => p.topic === topic.id)
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
+            <label className="demo-field">
+              <span>{c.preset}</span>
+              <select className="toolbar-select" value={presetId} onChange={onPreset}>
+                {TOPICS.map((topic) => (
+                  <optgroup key={topic.id} label={t(`topics.${topic.id}.name`)}>
+                    {presets
+                      .filter((p) => p.topic === topic.id)
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="toolbar-sep" aria-hidden="true" />
           <div className="toolbar-group">
@@ -113,18 +116,16 @@ function DemoInner() {
             <button type="button" onClick={reset}>
               {t('toolbar.reset')}
             </button>
-            <select
-              className="toolbar-select speed"
-              value={speed}
-              onChange={(e) => setSpeed(Number(e.target.value))}
-              aria-label={c.speed}
-            >
-              {SPEEDS.map((s) => (
-                <option key={s} value={s}>
-                  {s}×
-                </option>
-              ))}
-            </select>
+            <label className="demo-field">
+              <span>{c.speed}</span>
+              <select className="toolbar-select speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+                {SPEEDS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}×
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="toolbar-group toolbar-end">
             <button type="button" onClick={openInPlayground} title={c.openHereTitle}>
