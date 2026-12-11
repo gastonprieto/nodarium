@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { createPortal } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { playUrlForLegacyHash } from './legacyLink'
 
@@ -8,10 +9,10 @@ if (target) {
   window.location.replace(target)
 } else {
   void import('./Landing').then(({ Landing }) => {
-    createRoot(document.getElementById('root')!).render(
-      <StrictMode>
-        <Landing />
-      </StrictMode>,
+    // The kit's layout is body > header.nav, main, footer.closing: the landing renders into <body>
+    // itself through a portal, from a root that is never attached to the page.
+    createRoot(document.createElement('div')).render(
+      <StrictMode>{createPortal(<Landing />, document.body)}</StrictMode>,
     )
   })
 }

@@ -1,99 +1,72 @@
-/* Landing page. Builds on the playground's dark theme tokens (src/ui/theme.css + playground.css). */
+/* Landing page: the design-taste-frontend kit (public/assets/taste, linked from index.html) does the layout,
+   type, buttons and grounds. This file holds what sits inside a visual, and keeps the playground's tokens
+   (src/ui/theme.css + playground.css, loaded by the demo) out of the page around it. */
 
-.landing {
-  min-height: 100%;
-  font: 16px/1.6 var(--sans);
-  color: var(--text);
-}
-.landing h1, .landing h2, .landing h3 { margin: 0; text-wrap: balance; letter-spacing: -0.03em; color: var(--text-strong); }
-.landing p { margin: 0; }
-.landing a { color: inherit; }
-.landing :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-/* The landing's grey text is body copy, so it needs 7:1; labels in --dim need 4.5:1. The playground
-   (/play) keeps its own tokens. */
-:root[data-theme='dark'] .landing { --muted: #b0b0bb; --dim: #94949f; }
-:root[data-theme='light'] .landing { --muted: #50505a; --dim: #6e6e79; }
-
-.l-wrap {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
+/* The playground's stylesheets (theme.css, playground.css) define --bg, --line and --muted on :root, the same
+   names the kit uses, and style <body>: the page takes the kit's back on <body> (a declaration there wins for
+   everything under it), and the demo keeps the playground's (.l-demo below). */
+:root:is([data-theme], :not([data-theme])) body {
+  --bg: var(--p-bg);
+  --muted: var(--p-muted);
+  --line: color-mix(in oklab, var(--ink) 11%, transparent);
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.55 var(--font-text);
 }
 
-/* ---------- header ---------- */
-.l-header-row { display: flex; align-items: center; gap: 20px; padding-block: 18px; }
-.l-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; color: var(--text-strong); }
 .logo-mark { width: 30px; height: 20px; flex: none; }
-.l-nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--muted); }
-.l-nav a { text-decoration: none; }
-.l-nav a:hover { color: var(--text); }
-/* Reuses the toolbar's ES | EN switch without the toolbar's glass panel. */
-.landing .l-header-tools { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.landing .l-header-tools .lang-toggle { margin-left: 0; }
-
-.l-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  background: rgb(var(--ink-rgb) / 0.04);
-  font: 600 14px/1.2 var(--sans);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.15s, border-color 0.15s;
+/* the hero window's pause button: a ring you can see on the picture */
+.hero__window .loop-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* The hero's line under the h1 is read as body copy: the ink, 7:1 (the palette's grey reads 6.6:1 here). */
+.hero--centred .hero__lead { color: var(--ink); }
+/* Phones: the language switch moves to the footer's legal row, the nav keeps the logo and the menu. */
+@media (max-width: 639px) {
+  .nav__actions .l-lang { display: none; }
 }
-.l-btn:hover { background: rgb(var(--ink-rgb) / 0.08); }
-.l-btn.primary {
-  color: var(--on-accent);
-  font-weight: 700;
-  background: rgb(var(--accent-rgb) / 0.16);
-  border-color: rgb(var(--accent-rgb) / 0.35);
-}
-.l-btn.primary:hover { background: rgb(var(--accent-rgb) / 0.26); }
-.l-btn.big { padding: 13px 22px; font-size: 15px; }
+.footer__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.nav__logo { display: inline-flex; align-items: center; gap: var(--s-3); }
 
-/* ---------- hero ---------- */
-.l-hero { padding-block: 40px 24px; }
-.l-hero-text { display: grid; gap: 18px; }
-.l-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  padding: 5px 11px;
-  border: 1px solid var(--line-soft);
-  border-radius: 999px;
-  background: var(--panel-solid);
-  font: 500 12px var(--mono);
+/* ---------- the ES | EN switch: two 44px buttons in the nav, the tabs' look */
+.l-lang { display: inline-flex; gap: var(--s-1); }
+.l-lang button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: none;
   color: var(--muted);
+  font: 500 var(--t-label) / 1 var(--font-mono);
+  cursor: pointer;
 }
-.l-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-.l-hero h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1; font-weight: 800; max-width: 16ch; }
-.l-hero h1 span {
-  background: linear-gradient(135deg, var(--on-accent), var(--cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.l-lead { font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 62ch; }
-.l-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.l-lang button:hover { color: var(--ink); }
+.l-lang button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-/* ---------- demo: the playground's own grid, framed ---------- */
-.demo .canvas { border: 1px solid var(--line-soft); }
-.l-demo-wrap { display: grid; gap: 10px; margin-top: 34px; }
+/* ---------- captures of the simulator: one window look wherever they appear */
+.l-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: #121212; }
+.hero--centred .hero__window > .l-shot { max-width: none; }
+
+/* ---------- #demo: the live simulator takes what the heading leaves of the screen */
+.l-head { align-items: start; margin-bottom: var(--s-7); }
+.l-head p { font-size: var(--t-body); }
+.l-demo { display: flex; flex-direction: column; gap: var(--s-3); }
+.l-demo .demo { flex: 1 1 0; min-height: 0; }
+
+/* The demo is the playground itself: its own tokens and fonts, in both themes. */
+.l-demo {
+  --sans: var(--font-text);
+  --mono: var(--font-mono);
+}
+.l-demo, :root[data-theme='dark'] .l-demo { --bg: #121212; --line: #3a3a43; --muted: #b0b0bb; --dim: #94949f; }
+:root[data-theme='light'] .l-demo { --bg: #f6f6f8; --line: #d9d9e0; --muted: #50505a; --dim: #6e6e79; }
+
 .demo {
   display: grid;
   gap: 12px;
-  height: min(680px, 82vh);
-  min-height: 540px;
-  padding: 12px;
-  border: var(--island-border);
-  border-radius: 16px;
-  background: var(--panel-2);
-  box-shadow: 0 40px 80px -30px rgb(var(--shadow-rgb) / 0.7);
+  /* no box of its own: the toolbar, the canvas and the inspector are the panels, on the page's edges */
+  font: 14px/1.4 var(--sans);
+  color: var(--text);
   grid-template-columns: minmax(0, 1fr) 280px;
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
@@ -101,97 +74,132 @@
     'canvas inspector'
     'metrics metrics';
 }
+.demo .canvas { border: 1px solid var(--line-soft); }
+.demo .inspector { min-height: 0; overflow: auto; }
+/* React Flow takes the outline off its nodes, edges and selection: the kit's ring in its place. */
+.demo .react-flow__node:focus-visible,
+.demo .react-flow__edge:focus-visible,
+.demo .react-flow__nodesselection-rect:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 .demo.mobile {
   height: auto;
-  min-height: 0;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 340px auto;
+  grid-template-rows: auto minmax(340px, 1fr) auto;
   grid-template-areas: 'toolbar' 'canvas' 'metrics';
 }
+.demo.mobile .toolbar { flex-direction: column; align-items: flex-start; }
+.demo.mobile .toolbar > * { margin-left: 0; padding-left: 0; }
+.demo.mobile .app-title { display: none; }
+/* stacked, the toolbar's rows start their words on one line: the label and the buttons share one inset */
+.demo.mobile .toolbar .toolbar-group { margin: 0; padding: 0; }
+.demo.mobile .toolbar button { min-width: 0; padding-inline: 12px; text-align: left; }
+.demo.mobile .demo-field > span { padding-left: 13px; }
 .demo.mobile .toolbar-group { flex-wrap: wrap; }
 .demo.mobile .toolbar-end { margin-left: 0; }
 .demo.mobile .toolbar-sep { display: none; }
-/* The playground runs at 14px (theme.css body); the landing body is larger. */
-.demo { font: 14px/1.4 var(--sans); }
+.demo h2, .demo h3 { font-family: var(--sans); letter-spacing: -0.01em; }
+.demo-explain { display: grid; gap: 10px; font-size: 13px; }
+.demo-explain :is(h2, h3) { margin: 0; font: 600 15px/1.3 var(--sans); letter-spacing: 0; }
+.demo-explain > p { color: var(--muted); }
+.demo-description { font-size: var(--t-body); color: var(--muted); }
 /* The demo's selects carry a visible label, not only an aria-label. */
 .demo-field { display: inline-flex; align-items: center; gap: 8px; }
 .demo-field > span { font: 500 12px var(--sans); color: var(--dim); }
-.demo-explain { display: grid; gap: 10px; font-size: 13px; }
-.demo-explain h2 { font-size: 15px; letter-spacing: -0.01em; }
-.demo-explain > p { color: var(--muted); }
-.demo-description { font-size: 14px; color: var(--muted); max-width: 80ch; }
-.l-demo-note { font: 12px/1.5 var(--mono); color: var(--dim); }
-
-/* ---------- sections ---------- */
-.l-section { padding-block: 88px; }
-.l-section-tight { padding-top: 0; }
-.l-sec-head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 64ch; }
-.l-eyebrow { font: 700 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
-.l-sec-head h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.05; font-weight: 800; }
-.l-sec-head p { color: var(--muted); }
-
-.l-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.l-card {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-  min-width: 0;
-  padding: 26px;
-  border: var(--island-border);
-  border-radius: var(--radius);
-  background: var(--panel-solid);
-  box-shadow: var(--island-shadow);
-}
-.l-card h3 { font-size: 20px; font-weight: 700; }
-.l-card p { color: var(--muted); font-size: 15px; }
-.l-card pre {
-  margin: 6px 0 0;
-  padding: 14px;
-  overflow-x: auto;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  background: rgb(var(--well-rgb));
-  font: 13px/1.7 var(--mono);
-}
-.l-card .k { color: var(--code); }
-.l-card .s { color: var(--yellow); }
-.l-card .x { color: var(--red); }
-.l-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; font: 12px var(--mono); color: var(--muted); }
-.l-legend span { display: inline-flex; align-items: center; gap: 7px; }
-.l-legend svg { width: 14px; height: 14px; }
-
-.l-comps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-.l-comp {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border: var(--island-border);
-  border-left: 3px solid var(--node-color);
-  border-radius: var(--radius);
-  background: var(--panel-solid);
-}
-.l-comp-icon { display: inline-flex; flex: none; padding-top: 2px; color: var(--node-color); }
-.l-comp b { display: block; font-size: 15px; }
-.l-comp small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--muted); }
-
-.l-final-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: 48px; border-top: 1px solid var(--line-soft); }
-.l-final h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 800; max-width: 20ch; }
-.l-footer { padding-block: 8px 40px; font: 12px var(--mono); color: var(--dim); }
-.l-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-
 @media (max-width: 1100px) {
   .demo { grid-template-columns: minmax(0, 1fr) 250px; }
 }
 @media (max-width: 760px) {
   /* Phones: every control outside running text is a 44px tap target, with room between neighbours. */
-  .l-logo, .l-footer-row a { display: inline-flex; align-items: center; min-height: 44px; }
-  .landing .l-header-tools .lang-toggle button { min-width: 44px; min-height: 44px; }
   .demo.mobile .toolbar-group { gap: 8px; }
   .demo.mobile .toolbar button, .demo.mobile .toolbar-select, .demo.mobile .mode-toggle button { min-height: 44px; }
   .demo.mobile .react-flow__controls-button { width: 44px; height: 44px; }
-  .l-nav { display: none; }
-  .l-header-tools { margin-left: auto; }
-  .l-header-row > .l-btn { display: none; }
-  .l-features { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- #componentes: the simulator's palette, four families of nodes drawn as the canvas draws them */
+.l-palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-6) var(--gutter);
+  align-content: start;
+  align-items: start;
+  padding: var(--s-5) var(--s-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: radial-gradient(circle, rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 18px 18px, #121212;
+  color: #ededf2;
+}
+/* the kit's frame keeps a ratio with a ::before; this frame grows with its families, so it has none */
+.l-palette::before { display: none; }
+.l-palette__group { display: grid; align-content: start; gap: var(--s-4); }
+.l-palette__title { margin: 0; font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #b0b0bb; }
+.l-palette ul { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.l-palette li { display: grid; gap: var(--s-2); }
+.l-palette li > p { margin: 0; font: 400 14px/1.45 var(--font-text); color: #d4d4dc; max-width: 34ch; }
+.l-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-width: 170px;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid #3a3a43;
+  border-left: 3px solid var(--node-color);
+  border-radius: 12px;
+  background: #1d1d22;
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.35);
+}
+.l-node__icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px; color: var(--node-color); background: color-mix(in srgb, var(--node-color) 14%, transparent); }
+.l-node__text { display: grid; gap: 2px; }
+.l-node h4 { margin: 0; font: 600 14px/1.2 var(--font-text); letter-spacing: 0; color: #ededf2; }
+.l-node code { font: 12px/1.2 var(--font-mono); color: #b0b0bb; }
+@media (max-width: 1023px) {
+  .l-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  #componentes { --hm: 2; }
+  .l-palette { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding: var(--s-4); }
+  .l-palette ul { gap: var(--s-3); }
+  .l-palette li { gap: 6px; }
+  .l-palette li > p { line-height: 1.4; }
+  .l-node { padding-block: 6px; }
+}
+
+/* ---------- #escenarios: tabs beside one frame, then the figures */
+.l-tour__panel { display: grid; gap: var(--s-3); margin-top: var(--s-6); max-width: 52ch; }
+.l-tour__panel h3 { font-size: var(--t-card); }
+.l-tour__frame .at-corner { --ax: 32px; --ay: 32px; width: 760px; }
+.l-tour__frame .at-corner[hidden] { display: none; }
+.l-figures { margin-top: var(--s-8); }
+@media (max-width: 639px) {
+  .l-tour__frame .at-corner { --ax: 16px; --ay: 16px; width: 560px; }
+  .l-figures > .span-3 { grid-column: span 6; }
+}
+
+/* ---------- #texto: a whole scenario as text, in a window the section's foot cuts under a fade */
+.l-text { display: grid; gap: var(--s-4); align-content: start; }
+.l-text p { max-width: 52ch; }
+.l-textgrid { align-items: stretch; }
+.l-code {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.l-code::after { content: ''; position: absolute; inset: auto 0 0 0; height: 96px; background: linear-gradient(transparent, var(--surface)); pointer-events: none; }
+.l-code pre { margin: 0; padding: var(--s-6); font: 15px/1.7 var(--font-mono); color: var(--ink); white-space: pre; }
+.l-code .k { color: var(--accent); }
+.l-code .c { color: var(--muted); }
+.l-code .s { color: #f4d37a; }
+@media (max-width: 1023px) {
+  .l-textgrid { grid-template-rows: auto minmax(320px, 1fr); }
+}
+/* the narrowest phones: the nav keeps the logo and the menu, the hero holds the main button */
+@media (max-width: 479px) {
+  .nav__actions > .btn { display: none; }
+}
+
+/* ---------- #preguntas: one screen on a phone too (the answers are short) */
+@media (max-width: 639px) {
+  #preguntas { --hm: 1; }
 }

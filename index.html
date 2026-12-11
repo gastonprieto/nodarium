@@ -1,23 +1,66 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<!-- Landing page, built with the design-taste-frontend kit (public/assets/taste); plan in docs/landing-redesign.md.
+     The playground (/play) has its own index.html and never loads the kit. -->
+<html lang="es" data-theme="dark" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="arrow" data-motion>
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <title>Nodarium · Simulá tu arquitectura</title>
-    <meta name="description" content="Armá un sistema en un canvas y mirá cómo circulan requests, mensajes y eventos. Gratis, sin registro, en el navegador." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nodarium: simulador de arquitecturas de software en el navegador</title>
+    <meta name="description" content="Armá un sistema con clientes, servicios, colas y bases de datos, dale Play y mirá cómo viaja el tráfico. Gratis y sin registro." />
     <link rel="canonical" href="https://nodarium.shichi.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nodarium" />
     <meta property="og:url" content="https://nodarium.shichi.app/" />
-    <meta property="og:title" content="Nodarium · Simulá tu arquitectura" />
-    <meta property="og:description" content="Armá un sistema en un canvas y mirá cómo circulan requests, mensajes y eventos. Gratis, sin registro, en el navegador." />
+    <meta property="og:title" content="Nodarium: simulador de arquitecturas de software en el navegador" />
+    <meta property="og:description" content="Armá un sistema en un canvas, dale Play y mirá cómo viajan los requests, los mensajes y los eventos." />
+    <meta property="og:image" content="https://nodarium.shichi.app/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1f10" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/taste/system.css" />
+    <link rel="stylesheet" href="/assets/taste/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/taste/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/taste/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/taste/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/taste/icons/icon.css" />
+    <!-- palette forest-pale-lime and pairing gabarito, as start.mjs printed them; keep after the links -->
+    <style>
+      :root {
+        --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
+        --p-accent: #c6f19d; --p-accent-ink: #0f1f10; --p-action: #c6f19d; --p-action-ink: #0f1f10;
+        --p-inv-bg: #ffffff; --p-inv-surface: #ecedec; --p-inv-ink: #0f1f10; --p-inv-muted: #606c60;
+        --p-inv-accent: #0f1f10; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f1f10; --p-inv-action-ink: #ffffff;
+        --font-display: "Gabarito", system-ui, sans-serif;
+        --font-text: "Figtree", system-ui, sans-serif;
+        --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 400;
+        --display-tracking: -0.03em;
+        --display-tracking-xl: -0.04em;
+        --ly-scale: 0.98;
+      }
+    </style>
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script src="/assets/taste/backgrounds/backgrounds.js"></script>
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/taste/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/taste/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/taste/moments/pinned-chapters/moment.js" />
+    <link rel="modulepreload" href="/assets/taste/moments/counter-rolls/moment.js" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- type: software
+         deal: hero centred, nav nav-centre (dealt nav-mega, whose panel wants a picture card: dealt again without it),
+         close close-word, footer footer-dark, rhythm space, buttons arrow, mark: Nodarium's own logo (dealt stack),
+         ground sand, palette forest-pale-lime, type gabarito, radius sharp
+         effect: grain-gradient in the hero frame
+         moments: pinned-chapters (#pasos, the three steps of a build), counter-rolls (the figures closing #escenarios)
+         React renders header.nav, main and footer.closing straight into <body> (a portal from a detached root,
+         src/landing/main.tsx), so the page is the kit's shell; the kit's scripts start after the first render. -->
     <script type="module" src="/src/landing/main.tsx"></script>
   </body>
 </html>

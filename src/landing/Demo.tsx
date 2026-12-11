@@ -151,7 +151,7 @@ function DemoInner() {
               empty={
                 preset && (
                   <div className="demo-explain">
-                    <h2>{preset.name}</h2>
+                    <h3>{preset.name}</h3>
                     <p>{preset.description}</p>
                     <ol className="scenario-steps">
                       {preset.steps.map((s, i) => (
