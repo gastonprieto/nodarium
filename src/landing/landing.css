@@ -9,6 +9,10 @@
 .landing p { margin: 0; }
 .landing a { color: inherit; }
 .landing :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+/* The landing's grey text is body copy, so it needs 7:1; labels in --dim need 4.5:1. The playground
+   (/play) keeps its own tokens. */
+:root[data-theme='dark'] .landing { --muted: #b0b0bb; --dim: #94949f; }
+:root[data-theme='light'] .landing { --muted: #50505a; --dim: #6e6e79; }
 
 .l-wrap {
   max-width: 1280px;
