@@ -75,6 +75,9 @@
     <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
     <script src="/assets/taste/backgrounds/backgrounds.js"></script>
     <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <!-- The static fallback below is for crawlers and for browsers without JavaScript: with scripting on it stays
+         out of sight, so the first paint is the page's ground instead of unstyled text until the landing renders. -->
+    <style>.mo-js #static-fallback { display: none; }</style>
     <link rel="modulepreload" href="/assets/taste/moments/moments.js" />
     <link rel="modulepreload" href="/assets/taste/moments/lib.js" />
     <link rel="modulepreload" href="/assets/taste/moments/pinned-chapters/moment.js" />
