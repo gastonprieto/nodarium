@@ -11,8 +11,8 @@ export const COPY = {
     open: 'Probá el simulador',
     hero: {
       pill: ['Gratis y sin registro', 'Código abierto'],
-      h1: 'Entendé arquitecturas de software viéndolas funcionar',
-      lead: 'Armá un sistema con 11 componentes, dale Play y mirá dónde se encola, se satura o falla cada request.',
+      h1: 'Dale Play a tu arquitectura',
+      lead: 'Sumá carga, apagá un servicio y mirá cómo responde el resto del sistema.',
       second: 'Ver cómo funciona',
       alt: 'El simulador con el escenario Load Balancer: dos clientes, un balanceador, tres servidores y una base de datos, con requests en los cables',
     },
@@ -98,8 +98,8 @@ export const COPY = {
     open: 'Try the simulator',
     hero: {
       pill: ['Free, no sign-up', 'Open source'],
-      h1: 'Understand software architectures by watching them run',
-      lead: 'Build a system from 11 components, press Play and see where each request queues, saturates or fails.',
+      h1: 'Press Play on your architecture',
+      lead: 'Add load, switch off a service and watch how the rest of the system responds.',
       second: 'See how it works',
       alt: 'The simulator running the Load Balancer scenario: two clients, a balancer, three servers and a database, with requests on the wires',
     },
