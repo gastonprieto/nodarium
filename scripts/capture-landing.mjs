@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Captures of the real simulator for the landing page (the hero, the three steps and one per topic),
- * taken from the landing's own demo in a headless Chrome, in Spanish and English.
+ * taken from the playground (/play) in a headless Chrome, in Spanish and English. Each scenario opens from
+ * the link the landing's own scenario tabs carry (the graph in the URL), so the captures show exactly
+ * what a visitor gets when they open it.
  *
  *   npm run build && npx vite preview --port 4317 &
  *   node scripts/capture-landing.mjs [--url http://localhost:4317/] [--out public/landing]
@@ -26,9 +28,9 @@ const CHROME =
     existsSync(p),
   )
 
-/** One topic, the scenario that shows it. */
+/** One topic, the scenario that shows it (the landing's tab for the topic links to it). */
 const TOPIC_SHOTS = [
-  ['scaling', 'load-balancer'],
+  ['scaling', 'load-balancer'], // the hero too
   ['sessions', 'sessions-memory'],
   ['async', 'queue'],
   ['integration', 'pubsub'],
@@ -103,9 +105,9 @@ async function main() {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || expression)
     return r.result.value
   }
-  /** A shot of `selector`; with `ratio`, the box is cut to that width/height ratio from its left or right. */
-  const shoot = async (selector, file, { ratio, align = 'left' } = {}) => {
-    const box = await evaluate(
+  /** A shot of `selector` (or of `box`); with `ratio`, the box is cut to that width/height ratio from its left or right. */
+  const shoot = async (selector, file, { ratio, align = 'left', box: given } = {}) => {
+    const box = given ?? await evaluate(
       `(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height } })()`,
     )
     if (ratio) {
@@ -122,48 +124,67 @@ async function main() {
     writeFileSync(file, Buffer.from(data, 'base64'))
     console.log('saved', file)
   }
-  // The demo's own controls, as a visitor uses them.
-  const pick = (id) =>
-    evaluate(`(() => { const s = document.querySelector('.demo select.toolbar-select'); s.value = ${JSON.stringify(id)}; s.dispatchEvent(new Event('change', { bubbles: true })) })()`)
-  const reset = () => evaluate(`document.querySelector('.demo .toolbar button.primary').nextElementSibling.click()`)
+  /** The whole viewport, at the given size. */
+  const viewport = (width, height) =>
+    send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
+  const shootPage = async (file) => {
+    const { width, height } = await evaluate(`({ width: innerWidth, height: innerHeight })`)
+    await shoot('body', file, { box: { x: 0, y: 0, width, height } })
+  }
+  /** Opens a scenario in the playground from its landing link (`/play#g=…`), paused, as a fresh page load. */
+  const open = async (lang, href) => {
+    await send('Page.navigate', { url: 'about:blank' })
+    await sleep(200)
+    await send('Page.navigate', { url: new URL(href.replace('/play', `/play?lang=${lang}`), URL_BASE).href })
+    await sleep(2500)
+  }
+  const play = () =>
+    evaluate(`(() => { const b = document.querySelector('[data-tour="play"]'); if (b.getAttribute('aria-pressed') !== 'true') b.click() })()`)
 
   try {
     await send('Page.enable')
     await send('Runtime.enable')
-    await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
     for (const lang of ['es', 'en']) {
       const dir = join(OUT, lang)
       mkdirSync(dir, { recursive: true })
+      // The landing gives each topic's scenario link; the playground starts without its tutorial, in dark.
+      await viewport(1440, 900)
       await send('Page.navigate', { url: `${URL_BASE}?lang=${lang}` })
       await sleep(2500)
-      await evaluate(`localStorage.setItem('nodarium:theme', 'dark'); document.documentElement.dataset.theme = 'dark'`)
-      await evaluate(`document.querySelector('.demo').scrollIntoView({ block: 'center' })`)
+      await evaluate(`localStorage.setItem('nodarium:tour', 'done'); localStorage.setItem('nodarium:theme', 'dark')`)
+      const links = await evaluate(
+        `Object.fromEntries(${JSON.stringify(TOPIC_SHOTS.map(([t]) => t))}.map((t) => [t, document.querySelector('#panel-' + t + ' a').getAttribute('href')]))`,
+      )
 
-      // The hero and step 3: the load balancer running, packets on the wires and the metrics filled.
-      await pick('load-balancer')
-      await sleep(6000)
-      await shoot('.demo', join(dir, 'hero.webp'))
-      await shoot('.demo', join(dir, 'step-run.webp'), { ratio: 4 / 3 })
-
-      // Step 1: the system built, before Play (paused, then Reset clears it).
-      await evaluate(`(() => { const b = document.querySelector('.demo .toolbar button.primary'); if (b.getAttribute('aria-pressed') === 'true') b.click() })()`)
-      await reset()
-      await sleep(600)
-      await shoot('.demo', join(dir, 'step-build.webp'), { ratio: 4 / 3 })
-
-      // Step 2: a server open in the inspector, on its settings tab.
-      await evaluate(`[...document.querySelectorAll('.demo .react-flow__node')].find((n) => /Serv\\D*2/.test(n.textContent))?.click()`)
+      // The three steps, 4:3: the load balancer built (paused), a server open in the inspector, then running.
+      await viewport(1040, 780)
+      await open(lang, links.scaling)
+      await shootPage(join(dir, 'step-build.webp'))
+      await evaluate(`[...document.querySelectorAll('.react-flow__node')].find((n) => /Serv\\D*2/.test(n.textContent))?.click()`)
       await sleep(400)
-      await evaluate(`document.querySelectorAll('.demo .inspector [role="tab"]')[1]?.click()`)
+      await evaluate(`document.querySelectorAll('.inspector [role="tab"]')[1]?.click()`)
       await sleep(400)
-      await shoot('.demo', join(dir, 'step-tune.webp'), { ratio: 4 / 3, align: 'right' })
-      await evaluate(`document.querySelector('.demo .react-flow__pane')?.click()`)
+      await shootPage(join(dir, 'step-tune.webp'))
+      await evaluate(`document.querySelector('.react-flow__pane')?.click()`)
+      await play()
+      await sleep(12000)
+      await shootPage(join(dir, 'step-run.webp'))
 
-      for (const [topic, preset] of TOPIC_SHOTS) {
-        await pick(preset)
-        await sleep(6000)
-        await shoot('.demo', join(dir, `topic-${topic}.webp`))
+      // One per topic, wide: each scenario running, packets on the wires and the metrics filled.
+      await viewport(1280, 700)
+      for (const [topic] of TOPIC_SHOTS) {
+        await open(lang, links[topic])
+        await play()
+        await sleep(12000)
+        await shootPage(join(dir, `topic-${topic}.webp`))
       }
+
+      // The hero, wider still (the landing's hero window shows the top of it and fades out): the load balancer running.
+      await viewport(1280, 560)
+      await open(lang, links.scaling)
+      await play()
+      await sleep(12000)
+      await shootPage(join(dir, 'hero.webp'))
     }
   } finally {
     close()

@@ -227,7 +227,7 @@ export function Landing() {
                 </div>
               </div>
               <div className="hero__window" data-fx="grain-gradient" data-fx-seed="7">
-                <img className="ly-piece l-shot" src={img('hero')} alt={c.hero.alt} width={1240} height={680} fetchPriority="high" />
+                <img className="ly-piece l-shot" src={img('hero')} alt={c.hero.alt} width={1920} height={840} fetchPriority="high" />
               </div>
             </div>
           </div>
@@ -264,7 +264,7 @@ export function Landing() {
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
                     <figure className="mo-pc__visual">
-                      <img src={img(['step-build', 'step-tune', 'step-run'][i])} alt={step.alt} width={1240} height={680} loading="lazy" />
+                      <img src={img(['step-build', 'step-tune', 'step-run'][i])} alt={step.alt} width={1560} height={1170} loading="lazy" />
                     </figure>
                   </li>
                 ))}
@@ -369,8 +369,8 @@ export function Landing() {
                           className="l-shot"
                           src={img(`topic-${topic.id}`)}
                           alt={c.scenarios.alt.replace('{name}', shot.name)}
-                          width={1240}
-                          height={680}
+                          width={1920}
+                          height={1050}
                           loading="lazy"
                         />
                       </div>
