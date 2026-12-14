@@ -1,5 +1,5 @@
 import { Analytics } from '@vercel/analytics/react'
-import { lazy, type ReactNode, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { defaultRegistry } from '../components/index'
 import { LANGS, useLang, useT } from '../i18n'
 import { componentInfo, componentLabel } from '../i18n/componentText'
@@ -11,33 +11,9 @@ import { toneColor } from '../ui/colors'
 import { CLIENT_COLORS } from '../components/client'
 import { Icon } from '../ui/Icon'
 import { Logo } from '../ui/Logo'
-import { useIsMobile } from '../ui/useIsMobile'
 import { COPY } from './copy'
 import { PLAY_PATH } from './legacyLink'
 import './landing.css'
-
-// The live simulator (engine, React Flow, the inspector) is most of the page's code: it loads when #demo comes near.
-const Demo = lazy(() => import('./Demo').then((m) => ({ default: m.Demo })))
-
-/** Mounts its children once the element is within a screen of the viewport. */
-function WhenNear({ children, className }: { children: ReactNode; className: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || near) return
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), {
-      rootMargin: '100% 0px',
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [near])
-  return (
-    <div ref={ref} className={className}>
-      {near && <Suspense fallback={null}>{children}</Suspense>}
-    </div>
-  )
-}
 
 const REPO_URL = 'https://github.com/gastonprieto/nodarium'
 const SPEC_URL = `${REPO_URL}/blob/main/docs/graph-dsl-spec.md`
@@ -123,7 +99,6 @@ function LangSwitch() {
 export function Landing() {
   const lang = useLang((s) => s.lang)
   const c = COPY[lang]
-  const mobile = useIsMobile()
   const img = (name: string) => `/landing/${lang}/${name}.webp`
 
   // The i18n store sets the playground's title on every language change; the landing keeps its own.
@@ -164,11 +139,6 @@ export function Landing() {
             Nodarium
           </a>
           <nav className="nav__links" aria-label={c.nav.label}>
-            <div className="nav__item">
-              <a className="nav__link" href="#demo">
-                {c.nav.demo}
-              </a>
-            </div>
             <div className="nav__item">
               <a className="nav__link" href="#pasos">
                 {c.nav.steps}
@@ -221,7 +191,7 @@ export function Landing() {
                     {c.open}
                     <Arrow />
                   </a>
-                  <a className="btn btn--secondary" href="#demo">
+                  <a className="btn btn--secondary" href="#pasos">
                     {c.hero.second}
                   </a>
                 </div>
@@ -230,26 +200,6 @@ export function Landing() {
                 <img className="ly-piece l-shot" src={img('hero')} alt={c.hero.alt} width={1920} height={840} fetchPriority="high" />
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* APP-FRAME: the real simulator, live */}
-        <section className="section" id="demo" aria-labelledby="demo-h" style={{ ['--hm' as string]: 2 }}>
-          <div className="wrap">
-            <div className="grid l-head">
-              <h2 id="demo-h" className="span-5">
-                {c.demo.h2}
-              </h2>
-              <p className="span-6 start-7">
-                {mobile ? c.demo.textMobile : c.demo.text}{' '}
-                <a className="link" href={PLAY_PATH}>
-                  {c.demo.more}
-                </a>
-              </p>
-            </div>
-            <WhenNear className="fill l-demo">
-              <Demo />
-            </WhenNear>
           </div>
         </section>
 
@@ -461,9 +411,6 @@ export function Landing() {
               <div className="span-4 footer__col">
                 <h3>{c.footer.product}</h3>
                 <ul>
-                  <li>
-                    <a href="#demo">{c.nav.demo}</a>
-                  </li>
                   <li>
                     <a href="#pasos">{c.nav.steps}</a>
                   </li>

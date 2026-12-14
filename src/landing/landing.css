@@ -1,10 +1,7 @@
 /* Landing page: the design-taste-frontend kit (public/assets/taste, linked from index.html) does the layout,
-   type, buttons and grounds. This file holds what sits inside a visual, and keeps the playground's tokens
-   (src/ui/theme.css + playground.css, loaded by the demo) out of the page around it. */
+   type, buttons and grounds. This file holds what sits inside a visual. */
 
-/* The playground's stylesheets (theme.css, playground.css) define --bg, --line and --muted on :root, the same
-   names the kit uses, and style <body>: the page takes the kit's back on <body> (a declaration there wins for
-   everything under it), and the demo keeps the playground's (.l-demo below). */
+/* The page's ground and text on <body>, from the kit's palette (the --p-* tokens in index.html). */
 :root:is([data-theme], :not([data-theme])) body {
   --bg: var(--p-bg);
   --muted: var(--p-muted);
@@ -51,73 +48,6 @@
 /* ---------- captures of the simulator: one window look wherever they appear */
 .l-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: #121212; }
 .hero--centred .hero__window > .l-shot { max-width: none; }
-
-/* ---------- #demo: the live simulator takes what the heading leaves of the screen */
-.l-head { align-items: start; margin-bottom: var(--s-7); }
-.l-head p { font-size: var(--t-body); }
-.l-demo { display: flex; flex-direction: column; gap: var(--s-3); }
-.l-demo .demo { flex: 1 1 0; min-height: 0; }
-
-/* The demo is the playground itself: its own tokens and fonts, in both themes. */
-.l-demo {
-  --sans: var(--font-text);
-  --mono: var(--font-mono);
-}
-.l-demo, :root[data-theme='dark'] .l-demo { --bg: #121212; --line: #3a3a43; --muted: #b0b0bb; --dim: #94949f; }
-:root[data-theme='light'] .l-demo { --bg: #f6f6f8; --line: #d9d9e0; --muted: #50505a; --dim: #6e6e79; }
-
-.demo {
-  display: grid;
-  gap: 12px;
-  /* no box of its own: the toolbar, the canvas and the inspector are the panels, on the page's edges */
-  font: 14px/1.4 var(--sans);
-  color: var(--text);
-  grid-template-columns: minmax(0, 1fr) 280px;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    'toolbar toolbar'
-    'canvas inspector'
-    'metrics metrics';
-}
-.demo .canvas { border: 1px solid var(--line-soft); }
-.demo .inspector { min-height: 0; overflow: auto; }
-/* React Flow takes the outline off its nodes, edges and selection: the kit's ring in its place. */
-.demo .react-flow__node:focus-visible,
-.demo .react-flow__edge:focus-visible,
-.demo .react-flow__nodesselection-rect:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-.demo.mobile {
-  height: auto;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(340px, 1fr) auto;
-  grid-template-areas: 'toolbar' 'canvas' 'metrics';
-}
-.demo.mobile .toolbar { flex-direction: column; align-items: flex-start; }
-.demo.mobile .toolbar > * { margin-left: 0; padding-left: 0; }
-.demo.mobile .app-title { display: none; }
-/* stacked, the toolbar's rows start their words on one line: the label and the buttons share one inset */
-.demo.mobile .toolbar .toolbar-group { margin: 0; padding: 0; }
-.demo.mobile .toolbar button { min-width: 0; padding-inline: 12px; text-align: left; }
-.demo.mobile .demo-field > span { padding-left: 13px; }
-.demo.mobile .toolbar-group { flex-wrap: wrap; }
-.demo.mobile .toolbar-end { margin-left: 0; }
-.demo.mobile .toolbar-sep { display: none; }
-.demo h2, .demo h3 { font-family: var(--sans); letter-spacing: -0.01em; }
-.demo-explain { display: grid; gap: 10px; font-size: 13px; }
-.demo-explain :is(h2, h3) { margin: 0; font: 600 15px/1.3 var(--sans); letter-spacing: 0; }
-.demo-explain > p { color: var(--muted); }
-.demo-description { font-size: var(--t-body); color: var(--muted); }
-/* The demo's selects carry a visible label, not only an aria-label. */
-.demo-field { display: inline-flex; align-items: center; gap: 8px; }
-.demo-field > span { font: 500 12px var(--sans); color: var(--dim); }
-@media (max-width: 1100px) {
-  .demo { grid-template-columns: minmax(0, 1fr) 250px; }
-}
-@media (max-width: 760px) {
-  /* Phones: every control outside running text is a 44px tap target, with room between neighbours. */
-  .demo.mobile .toolbar-group { gap: 8px; }
-  .demo.mobile .toolbar button, .demo.mobile .toolbar-select, .demo.mobile .mode-toggle button { min-height: 44px; }
-  .demo.mobile .react-flow__controls-button { width: 44px; height: 44px; }
-}
 
 /* ---------- #componentes: the simulator's palette, four families of nodes drawn as the canvas draws them */
 .l-palette {
